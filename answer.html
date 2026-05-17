@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Questions - ExpertQ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand"><i class="fas fa-brain"></i><span>ExpertQ</span></div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="ask-question.html">Ask Question</a>
+                <a href="answer.html" class="active">Browse Questions</a>
+                <a href="dashboard.html" class="btn-admin"><i class="fas fa-shield-alt"></i> Admin</a>
+            </div>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Browse Questions</h1>
+            <p>Find questions matching your expertise and provide valuable answers</p>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="container">
+            <div class="filters-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchQuestions" placeholder="Search questions..." onkeyup="filterQuestions()">
+                </div>
+                <div class="filter-dropdown">
+                    <select id="categoryFilter" onchange="filterQuestions()">
+                        <option value="">All Categories</option>
+                        <option value="technology">Technology</option>
+                        <option value="business">Business</option>
+                        <option value="health">Health</option>
+                        <option value="education">Education</option>
+                        <option value="legal">Legal</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="design">Design</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="filter-dropdown">
+                    <select id="statusFilter" onchange="filterQuestions()">
+                        <option value="">All Status</option>
+                        <option value="open">Open</option>
+                        <option value="answered">Answered</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+            </div>
+            <div id="questionsList" class="questions-list"></div>
+        </div>
+    </section>
+
+    <div id="answerModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2><i class="fas fa-reply"></i> Submit Your Answer</h2>
+                <button class="modal-close" onclick="closeModal('answerModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="questionPreview" class="question-preview"></div>
+                <form id="answerForm">
+                    <input type="hidden" id="answerQuestionId">
+                    <div class="form-group">
+                        <label for="answerContent">Your Detailed Answer *</label>
+                        <textarea id="answerContent" class="form-control" rows="8" placeholder="Provide a comprehensive, well-structured answer..." required></textarea>
+                        <small class="form-text">Minimum 100 characters recommended for quality answers</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="answererName">Your Full Name *</label>
+                        <input type="text" id="answererName" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="answererEmail">Your Email *</label>
+                        <input type="email" id="answererEmail" class="form-control" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="answererPhone">Phone Number *</label>
+                        <input type="tel" id="answererPhone" class="form-control" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="answererUpi">UPI ID for Payment *</label>
+                        <input type="text" id="answererUpi" class="form-control" placeholder="yourname@upi" required>
+                        <small class="form-text">This will be used for reward payment if your answer is selected</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="answererQualification">Your Qualification/Expertise *</label>
+                        <input type="text" id="answererQualification" class="form-control" placeholder="e.g., Senior Software Engineer, 5 years experience" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit Answer</button>
+                        <button type="button" class="btn btn-outline" onclick="closeModal('answerModal')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2024 ExpertQ. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>document.addEventListener('DOMContentLoaded',function(){loadQuestionsForAnswering();});document.getElementById('answerForm').addEventListener('submit',function(e){e.preventDefault();submitAnswer();});</script>
+</body>
+</html>

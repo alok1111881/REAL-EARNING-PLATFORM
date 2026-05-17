@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ExpertQ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand"><i class="fas fa-brain"></i><span>ExpertQ</span></div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active" onclick="showSection('overview')"><i class="fas fa-chart-line"></i> Overview</a>
+                <a href="#" onclick="showSection('questions')"><i class="fas fa-question-circle"></i> All Questions</a>
+                <a href="#" onclick="showSection('answers')"><i class="fas fa-reply"></i> Pending Answers</a>
+                <a href="#" onclick="showSection('payments')"><i class="fas fa-rupee-sign"></i> Payments</a>
+                <a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer"><a href="index.html"><i class="fas fa-home"></i> Back to Site</a></div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <div class="header-actions">
+                    <div class="notification-bell"><i class="fas fa-bell"></i><span class="badge" id="notificationCount">0</span></div>
+                    <div class="admin-profile"><i class="fas fa-user-shield"></i><span>Administrator</span></div>
+                </div>
+            </header>
+
+            <section id="overviewSection" class="dashboard-section active">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon bg-blue"><i class="fas fa-question-circle"></i></div><div class="stat-info"><h3 id="dashTotalQuestions">0</h3><p>Total Questions</p></div></div>
+                    <div class="stat-card"><div class="stat-icon bg-green"><i class="fas fa-reply"></i></div><div class="stat-info"><h3 id="dashTotalAnswers">0</h3><p>Total Answers</p></div></div>
+                    <div class="stat-card"><div class="stat-icon bg-orange"><i class="fas fa-clock"></i></div><div class="stat-info"><h3 id="dashPendingAnswers">0</h3><p>Pending Review</p></div></div>
+                    <div class="stat-card"><div class="stat-icon bg-purple"><i class="fas fa-rupee-sign"></i></div><div class="stat-info"><h3 id="dashTotalPayments">0</h3><p>Total Paid</p></div></div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card"><h3><i class="fas fa-question-circle"></i> Recent Questions</h3><div id="recentQuestionsDash" class="table-responsive"></div></div>
+                    <div class="dashboard-card"><h3><i class="fas fa-reply"></i> Recent Answers</h3><div id="recentAnswersDash" class="table-responsive"></div></div>
+                </div>
+            </section>
+
+            <section id="questionsSection" class="dashboard-section">
+                <div class="section-header"><h2>All Questions</h2><div class="search-box"><input type="text" id="searchAllQuestions" placeholder="Search questions..." onkeyup="loadAllQuestions()"></div></div>
+                <div class="table-responsive">
+                    <table class="data-table"><thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Budget</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="allQuestionsTable"></tbody></table>
+                </div>
+            </section>
+
+            <section id="answersSection" class="dashboard-section">
+                <div class="section-header"><h2>Pending Answers for Review</h2></div>
+                <div id="pendingAnswersList" class="answers-review-list"></div>
+            </section>
+
+            <section id="paymentsSection" class="dashboard-section">
+                <div class="section-header"><h2>Payment History</h2></div>
+                <div class="table-responsive">
+                    <table class="data-table"><thead><tr><th>Payment ID</th><th>Expert Name</th><th>Question</th><th>Amount</th><th>UPI ID</th><th>Date</th><th>Status</th></tr></thead><tbody id="paymentsTable"></tbody></table>
+                </div>
+            </section>
+
+            <section id="settingsSection" class="dashboard-section">
+                <div class="settings-card">
+                    <h3><i class="fas fa-envelope"></i> Email Configuration</h3>
+                    <div class="form-group"><label>Admin Email (For Notifications)</label><input type="email" id="adminEmail" class="form-control" value="your-email@gmail.com"><small>All UPI payment notifications will be sent here</small></div>
+                    <div class="form-group"><label>Email Subject Prefix</label><input type="text" id="emailPrefix" class="form-control" value="[ExpertQ]"></div>
+                    <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2><i class="fas fa-rupee-sign"></i> Process Payment</h2><button class="modal-close" onclick="closeModal('paymentModal')">&times;</button></div>
+            <div class="modal-body">
+                <div id="paymentDetails" class="payment-info"></div>
+                <form id="paymentForm">
+                    <input type="hidden" id="paymentAnswerId">
+                    <div class="form-group"><label>Payment Amount (INR)</label><input type="number" id="paymentAmount" class="form-control" readonly></div>
+                    <div class="form-group"><label>Expert's UPI ID</label><input type="text" id="paymentUpiId" class="form-control" readonly></div>
+                    <div class="form-group"><label>Your UPI ID (For Transaction)</label><input type="text" id="ownerUpiId" class="form-control" placeholder="yourname@upi" required></div>
+                    <div class="form-group"><label>Transaction Note</label><input type="text" id="transactionNote" class="form-control" value="ExpertQ Answer Reward"></div>
+                    <div class="payment-instructions">
+                        <h4><i class="fas fa-info-circle"></i> Payment Instructions</h4>
+                        <ol><li>Copy the UPI ID shown above</li><li>Open your UPI app (GPay, PhonePe, Paytm)</li><li>Send the exact amount to the expert's UPI ID</li><li>Enter the UTR/Transaction ID below</li><li>Click "Confirm Payment"</li></ol>
+                        <div class="alert alert-info"><i class="fas fa-envelope"></i> A notification with all details will be sent to your admin email automatically.</div>
+                    </div>
+                    <div class="form-group"><label>UTR/Transaction ID *</label><input type="text" id="transactionId" class="form-control" placeholder="Enter UTR number" required></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Confirm Payment</button>
+                        <button type="button" class="btn btn-outline" onclick="closeModal('paymentModal')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded',function(){
+            if(!sessionStorage.getItem('adminLoggedIn')){
+                const password=prompt('Enter admin password:');
+                if(password==='8795125941'){sessionStorage.setItem('adminLoggedIn','true');}
+                else{alert('Access denied!');window.location.href='index.html';return;}
+            }
+            loadDashboardData();
+        });
+        document.getElementById('paymentForm').addEventListener('submit',function(e){e.preventDefault();processPayment();});
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpertQ - Get Professional Answers</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand"><i class="fas fa-brain"></i><span>ExpertQ</span></div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="ask-question.html">Ask Question</a>
+                <a href="answer.html">Browse Questions</a>
+                <a href="dashboard.html" class="btn-admin"><i class="fas fa-shield-alt"></i> Admin</a>
+            </div>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Get Expert Answers to Your Questions</h1>
+                <p>Connect with professionals and get detailed, verified answers to your most pressing questions.</p>
+                <div class="hero-buttons">
+                    <a href="ask-question.html" class="btn btn-primary btn-lg"><i class="fas fa-plus-circle"></i> Ask a Question</a>
+                    <a href="answer.html" class="btn btn-outline btn-lg"><i class="fas fa-search"></i> Browse Questions</a>
+                </div>
+                <div class="stats">
+                    <div class="stat-item"><span id="totalQuestions">0</span><span>Questions Asked</span></div>
+                    <div class="stat-item"><span id="totalAnswers">0</span><span>Expert Answers</span></div>
+                    <div class="stat-item"><span id="totalExperts">0</span><span>Active Experts</span></div>
+                </div>
+            </div>
+            <div class="hero-image" style="position:relative;height:400px;">
+                <div class="floating-card card-1"><i class="fas fa-check-circle"></i><span>Verified Experts</span></div>
+                <div class="floating-card card-2"><i class="fas fa-clock"></i><span>Quick Responses</span></div>
+                <div class="floating-card card-3"><i class="fas fa-star"></i><span>Quality Guaranteed</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-white">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-question-circle"></i></div>
+                    <h3>Ask Your Question</h3>
+                    <p>Submit your question with relevant details and set your budget for the best answer.</p>
+                </div>
+                <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-users"></i></div>
+                    <h3>Get Expert Replies</h3>
+                    <p>Multiple professionals will review and provide detailed answers to your question.</p>
+                </div>
+                <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Select Best Answer</h3>
+                    <p>Choose the most helpful answer and reward the expert for their knowledge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Recent Questions</h2>
+            <div id="recentQuestionsList" class="questions-grid"></div>
+            <div class="text-center mt-4">
+                <a href="answer.html" class="btn btn-secondary">View All Questions</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-brain"></i><span>ExpertQ</span>
+                    <p>Your trusted platform for expert knowledge sharing.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="ask-question.html">Ask Question</a>
+                    <a href="answer.html">Browse</a>
+                    <a href="dashboard.html">Admin Panel</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> support@expertq.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 ExpertQ. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>document.addEventListener('DOMContentLoaded',function(){updateStats();loadRecentQuestions();});</script>
+</body>
+</html>
